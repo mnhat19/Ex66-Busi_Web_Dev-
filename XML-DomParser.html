@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>XML DOM Parser - Do Minh Nhat</title>
+<style>
+  table {
+    border-collapse: collapse;
+    width: 40%;
+    text-align: left;
+    font-family: Arial;
+  }
+  th {
+    border: 1px solid black;
+    background-color: #d9ead3;
+    text-align: center;
+    font-size: 18px;
+    padding: 10px;
+  }
+  td {
+    border: 1px solid black;
+    padding: 8px;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="2">Student Information</th>
+    </tr>
+  </thead>
+  <tbody id="studentBody"></tbody>
+</table>
+
+<script>
+  var xmlData = "<student>" +
+                  "<id>987456</id>" +
+                  "<name>Marie Curie</name>" +
+                  "<birthday>7/11/1867</birthday>" +
+                  "<gender>Woman</gender>" +
+                "</student>";
+
+  var parser = new DOMParser();
+  var xmlDoc = parser.parseFromString(xmlData, "text/xml");
+
+  var studentBody = document.getElementById("studentBody");
+
+  function createRow(label, value) {
+    var tr = document.createElement("tr");
+    var tdLabel = document.createElement("td");
+    var tdValue = document.createElement("td");
+
+    tdLabel.textContent = label;
+    tdValue.textContent = value;
+
+    tr.appendChild(tdLabel);
+    tr.appendChild(tdValue);
+
+    tr.onmouseover = function() {
+      this.style.backgroundColor = "blue";
+      this.style.color = "white";
+    };
+
+    tr.onmouseout = function() {
+      this.style.backgroundColor = "white";
+      this.style.color = "black";
+    };
+
+    studentBody.appendChild(tr);
+  }
+
+  createRow("Student ID:", xmlDoc.getElementsByTagName("id")[0].childNodes[0].nodeValue);
+  createRow("Student Name:", xmlDoc.getElementsByTagName("name")[0].childNodes[0].nodeValue);
+  createRow("Birthday:", xmlDoc.getElementsByTagName("birthday")[0].childNodes[0].nodeValue);
+  createRow("Gender:", xmlDoc.getElementsByTagName("gender")[0].childNodes[0].nodeValue);
+</script>
+
+</body>
+</html>
